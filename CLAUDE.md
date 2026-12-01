@@ -45,8 +45,8 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
 
 **Styling & Theme:**
 - **Fonts**: Press Start 2P (headings, nav, pixel font) + VT323 (body, CRT terminal feel) from Google Fonts CDN
-- **Color tokens**: `--border` (#39ff14 neon green), `--accent` (#ff2d78 hot pink), `--accent2` (#00e5ff cyan), `--accent3` (#f1fa3c neon yellow), `--cta` (#ff6600 neon orange), dark arcade theme
-- **Glow effects**: `--glow-border`, `--glow-accent`, `--glow-yellow`, `--glow-cta` for neon styling
+- **Color tokens** (named by role): `--primary` (#39ff14 green — cabinet, nav, headings, titles, skill bars), `--highlight` (#f1fa3c yellow — highlights only), `--cta` (#ff2d78 pink — links, company and item names; underlined if clickable), `--info` (#00e5ff cyan — labels, subheadings, numbers, standard cards), `--accent` (same pink, set to `var(--cta)` — arcade details: logo, SELECT MODE, active nav arrow), `--text` (body text, bullets, link hover), `--text-dim` (secondary text). For transparent tints use `color-mix(in srgb, var(--token) N%, transparent)`, not hard-coded `rgba()`
+- **Glow effects**: `--glow-primary`, `--glow-highlight`, `--glow-info`, `--glow-accent` for neon styling; links don't glow
 - **Effects**: CRT scanlines (fixed overlay), neon glow via box-shadow, blinking animations, pixel borders
 - **Layout**: Flex-based screens filling viewport; `.screen.active` shown, others hidden; `@keyframes screenIn` for smooth fade/scale transitions
 
@@ -55,7 +55,7 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
 - `animateStatBars()` — re-trigger stat bar fill width on CHAR STATS activation
 - `loadJSON()` / `loadData()` — async XHR to fetch `data.json`
 - `loadProjects()` — build INVENTORY project cards from `data.projects` after the featured donut (which stays hard-coded in `index.html`); `docs/prompts/project-summary.md` is the prompt for gathering a new project's card info
-- `loadExperience()` — build experience cards DOM from data; first card labeled "CURRENT QUEST" in neon yellow with yellow left border, others labeled "▶ QUEST" in dim text
+- `loadExperience()` — build experience cards DOM from data; first card labeled "CURRENT QUEST" in neon yellow with yellow left border, others labeled "▶ QUEST COMPLETED" in cyan (`--info`), matching their left border
 - Nav buttons wired via `initNav()` event listeners
 - Score display shows in-game hi-score at top of screen
 
