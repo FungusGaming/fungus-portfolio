@@ -51,7 +51,7 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
 - **Layout**: Flex-based screens filling viewport; `.screen.active` shown, others hidden; `@keyframes screenIn` for smooth fade/scale transitions
 
 **Vanilla JS (no jQuery/Bootstrap):**
-- `showScreen(id)` — toggle active screens and nav buttons; increments score the first time each screen is visited (QUEST LOG: 250, CHAR STATS: 300, INVENTORY: 500, CREDITS: 150; PLAYER 1 is the landing page and scores nothing). Scored screens persist in `localStorage` (`fungus-scored-screens`); a floating `+points` label rises under the hi-score; clicking the FUNGUS.EXE logo 3 times quickly resets the score
+- `showScreen(id)` — toggle active screens and nav buttons; increments score the first time each screen is visited (QUEST LOG: 250, CHAR STATS: 300, INVENTORY: 500, CREDITS: 150; PLAYER 1 is the landing page and scores nothing). INVENTORY card links also score once per project: a title link to a landing page 200, `[ TRY IT ]` 400 (`LINK_POINTS`). Scored screens and links persist in `localStorage` (`fungus-scored-screens`); a floating `+points` label rises under the hi-score; clicking the FUNGUS.EXE logo 3 times quickly resets the score
 - `animateStatBars()` — re-trigger stat bar fill width on CHAR STATS activation
 - `loadJSON()` / `loadData()` — async XHR to fetch `data.json`
 - `loadProjects()` — build INVENTORY project cards from `data.projects` after the featured donut (which stays hard-coded in `index.html`); the name links to `pageUrl` (landing page) and is plain text without one, and a link row shows `[ TRY IT ]` (`liveUrl`) and `[ GITHUB ]` (`repoUrl`); `docs/prompts/project-summary.md` is the prompt for gathering a new project's card info; `docs/prompts/project-landing-page.md` gathers the full brief for a project landing page, and the `/project-landing-page <slug>` skill (`.claude/skills/project-landing-page/`) builds the page from that brief
@@ -75,7 +75,7 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
     "description": "",    // one line, ≤ 50 chars
     "features": ["", "", ""],  // 3 items, ≤ 24 chars each
     "liveUrl": "https://...",  // empty = no [ TRY IT ] link
-    "pageUrl": "budget/",      // landing page; the name links here (same tab). Empty = name not linked
+    "pageUrl": "budget/",      // landing page; the name links here (new tab). Empty = name not linked
     "repoUrl": "https://..."   // empty = no [ GITHUB ] link (use for private repos)
   }]
 }

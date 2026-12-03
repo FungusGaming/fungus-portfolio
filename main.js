@@ -11,17 +11,28 @@ const SCREEN_POINTS = {
   'screen-credits':   150,
 };
 
+// INVENTORY card links, scored once per project. Keys are '<kind>:<url>',
+// e.g. 'page:budget/' for a title link or 'try:https://...' for [ TRY IT ].
+const LINK_POINTS = {
+  page: 200, // card title -> project landing page
+  try:  400, // [ TRY IT ] -> live app
+};
+
+const pointsFor = (id) => SCREEN_POINTS[id] ?? LINK_POINTS[id.split(':')[0]];
+
 const SCORE_STORAGE_KEY = 'fungus-scored-screens';
 
-// Screens that have already awarded points. Saved so each screen scores
-// only once, even across reloads.
+// Screens and links that have already awarded points. Saved so each one
+// scores only once, even across reloads.
 const scoredScreens = new Set(readScoredScreens());
 let currentScreen = 'screen-title';
 
 function readScoredScreens() {
   try {
     const saved = JSON.parse(localStorage.getItem(SCORE_STORAGE_KEY));
-    return Array.isArray(saved) ? saved.filter((id) => id in SCREEN_POINTS) : [];
+    return Array.isArray(saved)
+      ? saved.filter((id) => typeof id === 'string' && pointsFor(id) !== undefined)
+      : [];
   } catch (e) {
     return [];
   }
@@ -37,17 +48,25 @@ function saveScoredScreens() {
 
 function renderScore() {
   let score = 0;
-  scoredScreens.forEach((id) => { score += SCREEN_POINTS[id]; });
+  scoredScreens.forEach((id) => { score += pointsFor(id); });
   const el = document.getElementById('hi-score');
   if (el) el.textContent = String(score).padStart(5, '0');
 }
 
-function addScore(screenId) {
-  if (!(screenId in SCREEN_POINTS) || scoredScreens.has(screenId)) return;
-  scoredScreens.add(screenId);
+// Returns true when points were awarded (first time only).
+function addScore(id) {
+  const points = pointsFor(id);
+  if (points === undefined || scoredScreens.has(id)) return false;
+  scoredScreens.add(id);
   saveScoredScreens();
   renderScore();
-  showScorePop(SCREEN_POINTS[screenId]);
+  showScorePop(points);
+  return true;
+}
+
+// Card links open in a new tab, so the +points pop shows on the portfolio.
+function scoreLinkOnClick(link, id) {
+  link.addEventListener('click', () => addScore(id));
 }
 
 // Hidden reset: click the FUNGUS.EXE logo 3 times quickly to clear the score
@@ -252,9 +271,8 @@ const loadProjects = () => {
     const name = document.createElement('p');
     name.className = 'item-name';
     if (project.pageUrl) {
-      const pageLink = document.createElement('a');
-      pageLink.href = project.pageUrl;
-      pageLink.textContent = project.name + ' ►';
+      const pageLink = createExternalLink('', project.pageUrl, project.name + ' ►');
+      scoreLinkOnClick(pageLink, 'page:' + project.pageUrl);
       name.appendChild(pageLink);
     } else {
       name.textContent = project.name;
@@ -281,7 +299,9 @@ const loadProjects = () => {
       const links = document.createElement('div');
       links.className = 'item-links';
       if (project.liveUrl) {
-        links.appendChild(createExternalLink('item-link', project.liveUrl, '[ TRY IT ]'));
+        const tryLink = createExternalLink('item-link', project.liveUrl, '[ TRY IT ]');
+        scoreLinkOnClick(tryLink, 'try:' + project.liveUrl);
+        links.appendChild(tryLink);
       }
       if (project.repoUrl) {
         links.appendChild(createExternalLink('item-link', project.repoUrl, '[ GITHUB ]'));
