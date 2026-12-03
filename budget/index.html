@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BudGet: a budget tracker with a pixel Shiba</title>
+  <meta name="description" content="BudGet is a simple, private budget tracker for your phone. Log what you spend in seconds and Bud the Shiba cheers you on. No ads, no fees, no sign-up.">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BudGet: track spending, get the bud">
+  <meta property="og:description" content="A simple, private budget tracker for your phone. Log what you spend in seconds and Bud the Shiba cheers you on.">
+  <meta property="og:url" content="https://fungusgaming.github.io/fungus-portfolio/budget/">
+  <meta property="og:image" content="https://fungusgaming.github.io/fungus-portfolio/assets/budget/home.png">
+  <meta property="og:image:width" content="864">
+  <meta property="og:image:height" content="1920">
+  <meta property="og:image:alt" content="The BudGet Home screen: total spent, an Excellent! status and a spending donut chart.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="../assets/budget/shainu.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/budget/shainu.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/budget/shainu-180x180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Lucide icons (ISC), the same set the app uses -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <defs>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+      <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+      <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top" aria-label="BudGet, back to top">
+        <img src="../assets/budget/shainu.svg" alt="" width="32" height="32">
+        <span>BudGet</span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#tech">Under the hood</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="https://bud-get-310b5.web.app/">Try it live</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><svg class="icon"><use href="#i-wallet"/></svg>Expense tracker · PWA</p>
+          <h1 id="hero-title">Track spending. <span class="accent">Get the bud.</span></h1>
+          <p class="lede">A simple, private budget tracker for your phone. Log what you spend in seconds and Bud the Shiba cheers you on.</p>
+          <div class="cta-row">
+            <a class="btn btn--primary btn--lg" href="https://bud-get-310b5.web.app/">
+              Try it live
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </a>
+            <details class="install">
+              <summary class="btn btn--secondary btn--lg">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Install on your phone
+              </summary>
+              <div class="install__panel card">
+                <p>There's no app store listing. Install it straight from the browser:</p>
+                <ol>
+                  <li>Open <a href="https://bud-get-310b5.web.app/">bud-get-310b5.web.app</a> in Safari or Chrome.</li>
+                  <li>Tap <strong>Share</strong> (or the ⋮ menu).</li>
+                  <li>Choose <strong>Add to Home Screen</strong>.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+          <ul class="pills" aria-label="At a glance">
+            <li>No ads</li>
+            <li>No fees</li>
+            <li>No sign-up</li>
+            <li>Works offline</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="phone">
+            <img src="../assets/budget/home.png" width="864" height="1920"
+                 alt="The BudGet Home screen for December: 40.00 spent of a 2,000.00 budget with an Excellent! status, a donut chart split between shopping and food, and Bud the Shiba saying “Way to go!”.">
+          </figure>
+        </div>
+      </div>
+
+      <div class="yard" aria-label="Bud the Shiba">
+        <button class="bud" type="button" aria-describedby="bud-hint">
+          <span class="bud__bubble" role="status" aria-live="polite"></span>
+          <span class="bud__sprite" aria-hidden="true"></span>
+          <span class="sr-only">Pet Bud</span>
+        </button>
+        <p class="yard__hint" id="bud-hint">Tap Bud for a compliment</p>
+      </div>
+    </section>
+
+    <!-- 2. Problem -->
+    <section class="section section--white" aria-labelledby="why-title">
+      <div class="container why">
+        <div>
+          <p class="eyebrow"><svg class="icon"><use href="#i-trending"/></svg>Why it exists</p>
+          <h2 id="why-title">Most budgeting apps want a lot before you can log a coffee.</h2>
+          <p>An account, a bank connection, a subscription, ads. BudGet does one thing quickly: you write down what you spent and see how you're doing against a monthly budget. Everything stays on your device, so it opens instantly and works offline.</p>
+        </div>
+        <blockquote class="card quote">
+          <p>I built BudGet because every expense app I tried was full of ads or wanted a fee, and logging money felt like a chore. I wanted it to feel more like a game, so I added Bud, a pixel-art Shiba Inu who runs around the screen and cheers me on each time I log something.</p>
+          <footer>
+            <img src="../assets/budget/dog.webp" alt="" width="323" height="256" loading="lazy">
+            <span><strong>Fung</strong>, who built it and uses it</span>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 3. Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow"><svg class="icon"><use href="#i-pie"/></svg>Features</p>
+          <h2 id="features-title">Everything you need. No clutter.</h2>
+        </header>
+
+        <div class="showcase">
+          <article class="showcase__row">
+            <div class="showcase__copy">
+              <span class="tile"><svg class="icon"><use href="#i-utensils"/></svg></span>
+              <h3>Log an expense in a few taps</h3>
+              <p>Type an amount, pick one of seven category icons and save. Today's date and the Food category are already picked for you, and a description is optional.</p>
+              <ul class="cats" aria-label="Categories">
+                <li>Food</li><li>Transport</li><li>Utilities</li><li>Entertainment</li><li>Health</li><li>Shopping</li><li>Other</li>
+              </ul>
+            </div>
+            <figure class="phone phone--sm">
+              <img src="../assets/budget/add-expense.png" width="896" height="1920" loading="lazy"
+                   alt="The Add Expense screen with 10 MYR typed in, “Lunch” as the description, the Food category selected and a blue Save Expense button.">
+            </figure>
+          </article>
+
+          <article class="showcase__row showcase__row--flip">
+            <div class="showcase__copy">
+              <span class="tile tile--bud"><img src="../assets/budget/shainu.svg" alt="" width="32" height="32"></span>
+              <h3>A Shiba that cheers you on</h3>
+              <p>Bud wanders along the bottom of the screen, idling and running about. Save a new expense and Bud pops up a compliment. Budgeting, but more fun.</p>
+              <div class="bubbles" aria-label="Some of Bud's compliments">
+                <span class="speech">Good job! 🐶</span>
+                <span class="speech">Nice saving! 🐶</span>
+                <span class="speech">Budget master! 🐶</span>
+              </div>
+            </div>
+            <figure class="phone phone--sm">
+              <img src="../assets/budget/home-first.png" width="892" height="1914" loading="lazy"
+                   alt="The Home screen after logging a first expense of 10.00 for lunch, with Bud the Shiba saying “Keep it up!”.">
+            </figure>
+          </article>
+
+          <article class="showcase__row">
+            <div class="showcase__copy">
+              <span class="tile"><svg class="icon"><use href="#i-check"/></svg></span>
+              <h3>No sign-up. Works offline.</h3>
+              <p>Onboarding is four quick slides: welcome, what the app does, your monthly budget, done. There's no account form and no bank to link. Install it to your home screen and it opens without a connection.</p>
+            </div>
+            <figure class="phone phone--sm">
+              <img src="../assets/budget/home-empty.png" width="890" height="1920" loading="lazy"
+                   alt="A fresh Home screen straight after onboarding: 0.00 spent of a 2,000.00 budget, a “Keep it up!” status and “No transactions yet this month”.">
+            </figure>
+          </article>
+        </div>
+
+        <div class="grid3">
+          <article class="card feature">
+            <span class="tile"><svg class="icon"><use href="#i-wallet"/></svg></span>
+            <h3>Your month at a glance</h3>
+            <p>The status compares how much of your budget you've spent with how far through the month you are.</p>
+            <ul class="moods">
+              <li><span aria-hidden="true">✨</span><b class="m-blue">Keep it up!</b><small>nothing spent yet</small></li>
+              <li><span aria-hidden="true">😆</span><b class="m-green">Excellent!</b><small>under pace</small></li>
+              <li><span aria-hidden="true">🙂</span><b class="m-yellow">On Track</b><small>close to pace</small></li>
+              <li><span aria-hidden="true">😰</span><b class="m-red">Watch Out</b><small>ahead of pace</small></li>
+              <li><span aria-hidden="true">💸</span><b class="m-red">Bye bye saving!</b><small>budget used up</small></li>
+            </ul>
+          </article>
+
+          <article class="card feature">
+            <span class="tile"><svg class="icon"><use href="#i-pie"/></svg></span>
+            <h3>See where it went</h3>
+            <p>A donut chart breaks the month down by category. Below it are your three biggest expenses and your categories ranked by share. Switch months from the dropdown.</p>
+            <div class="donut" aria-hidden="true">
+              <div class="donut__ring"></div>
+              <div class="donut__label"><small>TOTAL</small><b>1,284.50</b></div>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <span class="tile"><svg class="icon"><use href="#i-download"/></svg></span>
+            <h3>Back up and restore</h3>
+            <p>Save everything to a file. On phones the share sheet opens, so you can “Save to Files”. Restore it later, even on a new phone, right from the first welcome screen.</p>
+            <div class="backup" aria-hidden="true">
+              <span class="btn btn--secondary btn--sm"><svg class="icon"><use href="#i-download"/></svg>Back up</span>
+              <span class="btn btn--secondary btn--sm"><svg class="icon"><use href="#i-upload"/></svg>Restore</span>
+              <span class="backup__ok">Backup saved.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How it works -->
+    <section class="section section--white" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow"><svg class="icon"><use href="#i-clock"/></svg>How it works</p>
+          <h2 id="how-title">From first open to your first “Good job!”</h2>
+        </header>
+        <ol class="steps">
+          <li class="card step">
+            <h3>Open the app</h3>
+            <p>New users land on “Welcome to BudGet”. Switching phones? Tap <em>Restore from backup</em> right there.</p>
+          </li>
+          <li class="card step">
+            <h3>Set a monthly budget</h3>
+            <p>Type your budget on the “Set Your Goal” slide, then tap the check mark on “You get the bud!”.</p>
+          </li>
+          <li class="card step">
+            <h3>Land on Home</h3>
+            <p>Total spent, the budget bar and your status, with Bud wandering about at the bottom.</p>
+          </li>
+          <li class="card step">
+            <h3>Tap the big blue +</h3>
+            <p>Enter an amount, pick a category and tap <strong>Save Expense</strong>.</p>
+          </li>
+          <li class="card step">
+            <h3>Get cheered on</h3>
+            <p>Back on Home, Bud shows a compliment and the total, chart and lists update straight away.</p>
+          </li>
+          <li class="card step">
+            <h3>Review and tidy up</h3>
+            <p>In History, swipe an expense left to delete it, tap it to edit, or tap <strong>Back up</strong> to save a copy.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Under the hood -->
+    <section class="section" id="tech" aria-labelledby="tech-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow"><svg class="icon"><use href="#i-trending"/></svg>Under the hood</p>
+          <h2 id="tech-title">A local-first React PWA</h2>
+          <p class="section__lede">The browser's own database is the source of truth. Every screen reads straight from it, so there's no separate state store and no server round-trip.</p>
+        </header>
+
+        <div class="tech-grid">
+          <div class="card stack">
+            <h3 class="card-title">Stack</h3>
+            <dl>
+              <dt>Frontend</dt>
+              <dd><ul class="chips"><li>React 19</li><li>TypeScript 5.9</li><li>React Router 7</li><li>Tailwind CSS 4</li><li>Framer Motion 12</li><li>Recharts 2</li><li>Lucide</li></ul></dd>
+              <dt>Data</dt>
+              <dd><ul class="chips"><li>Dexie 4 (IndexedDB)</li><li>dexie-react-hooks</li><li>currency.js</li><li>uuid</li></ul></dd>
+              <dt>Services</dt>
+              <dd><ul class="chips"><li>Firebase anonymous auth</li><li>Firebase Hosting</li></ul></dd>
+              <dt>PWA &amp; tooling</dt>
+              <dd><ul class="chips"><li>vite-plugin-pwa</li><li>Vite 7</li><li>ESLint 9</li><li>PostCSS</li></ul></dd>
+            </dl>
+          </div>
+
+          <figure class="card diagram">
+            <h3 class="card-title">Architecture</h3>
+            <svg viewBox="0 0 400 486" role="img" aria-labelledby="arch-title arch-desc">
+              <title id="arch-title">BudGet architecture</title>
+              <desc id="arch-desc">The user interacts with the React screens. Screens read and write IndexedDB on the device through Dexie and useLiveQuery, do money maths in integer cents, and save or restore JSON backups that write to IndexedDB. A service worker caches the app. Firebase signs each install in anonymously. A sync from IndexedDB to Firestore is planned but not wired up.</desc>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 10 5 0 10z" class="d-head"/>
+                </marker>
+              </defs>
+              <!-- edges -->
+              <g class="d-edge" marker-end="url(#arrow)">
+                <path d="M200 44 V78"/>
+                <path d="M200 144 V188"/>
+                <path d="M150 140 L80 188"/>
+                <path d="M250 140 L320 188"/>
+                <path d="M200 244 V300"/>
+                <path d="M320 244 L262 302"/>
+                <path d="M290 112 H306"/>
+              </g>
+              <g class="d-edge d-edge--dashed" marker-end="url(#arrow)">
+                <path d="M110 112 H128"/>
+                <path d="M200 372 V424"/>
+              </g>
+              <text class="d-note" x="208" y="172">useLiveQuery</text>
+              <text class="d-note" x="208" y="402">planned sync</text>
+
+              <!-- nodes -->
+              <g class="d-node d-node--user"><rect x="150" y="6" width="100" height="38" rx="19"/><text x="200" y="30">User</text></g>
+              <g class="d-node d-node--main"><rect x="130" y="80" width="140" height="64" rx="12"/><text x="200" y="104" class="d-strong">React screens</text><text x="200" y="124" class="d-sub">Home · History</text><text x="200" y="138" class="d-sub">Add/Edit · Welcome</text></g>
+              <g class="d-node d-node--dashed"><rect x="4" y="86" width="104" height="52" rx="12"/><text x="56" y="108">Service worker</text><text x="56" y="126" class="d-sub">caches the app</text></g>
+              <g class="d-node"><rect x="308" y="86" width="88" height="52" rx="12"/><text x="352" y="108">Firebase</text><text x="352" y="126" class="d-sub">anon. auth</text></g>
+              <g class="d-node"><rect x="20" y="190" width="120" height="54" rx="12"/><text x="80" y="213">money.ts</text><text x="80" y="231" class="d-sub">integer cents</text></g>
+              <g class="d-node"><rect x="150" y="190" width="100" height="54" rx="12"/><text x="200" y="222">Dexie</text></g>
+              <g class="d-node"><rect x="262" y="190" width="120" height="54" rx="12"/><text x="322" y="213">Backup / restore</text><text x="322" y="231" class="d-sub">JSON file</text></g>
+              <g class="d-node d-node--db"><path d="M130 312 a70 12 0 0 1 140 0 v48 a70 12 0 0 1 -140 0z"/><path d="M130 312 a70 12 0 0 0 140 0" class="d-rim"/><text x="200" y="342" class="d-strong">IndexedDB</text><text x="200" y="360" class="d-sub">on device</text></g>
+              <g class="d-node d-node--db d-node--dashed"><path d="M130 436 a70 12 0 0 1 140 0 v36 a70 12 0 0 1 -140 0z"/><path d="M130 436 a70 12 0 0 0 140 0" class="d-rim"/><text x="200" y="462">Firestore</text><text x="200" y="478" class="d-sub">not wired up</text></g>
+            </svg>
+          </figure>
+        </div>
+
+        <h3 class="subhead">Engineering highlights</h3>
+        <div class="highlights">
+          <article class="card hl">
+            <h4>Local-first data with exact money maths</h4>
+            <p class="hl__problem">A budgeting app has to feel instant and get the sums right, and in floating point 0.1 + 0.2 = 0.30000000000000004.</p>
+            <ul>
+              <li>Every amount is stored as whole cents in IndexedDB, and all maths goes through <code>currency.js</code>.</li>
+              <li>Screens subscribe with Dexie's <code>useLiveQuery</code>, so adding, editing or deleting updates Home and History with no extra state code.</li>
+              <li>The month view is an indexed date-range query on ISO date strings.</li>
+            </ul>
+            <p class="hl__files"><code>db.ts</code> · <code>money.ts</code> · <code>Home.tsx</code></p>
+          </article>
+          <article class="card hl">
+            <h4>Safe backup and restore, no server</h4>
+            <p class="hl__problem">Data that lives on one phone gets lost when that phone does.</p>
+            <ul>
+              <li>Export writes a versioned JSON file through the Web Share API, falling back to a normal download.</li>
+              <li>Import validates every record, rejects files from a newer app version with a clear message, and merges by ID in one database transaction, so a restore never wipes newer entries.</li>
+              <li>Restore is offered on the very first onboarding screen.</li>
+            </ul>
+            <p class="hl__files"><code>backup.ts</code> · <code>BackupActions.tsx</code> · <code>Welcome.tsx</code></p>
+          </article>
+          <article class="card hl">
+            <h4>A budget status that knows the date</h4>
+            <p class="hl__problem">“60% of your budget spent” means different things on the 5th and the 28th.</p>
+            <ul>
+              <li>The status compares the share of budget spent with the share of the month that has passed.</li>
+              <li>Within 15 points of pace (and under 90% spent) reads as on track; further over reads as watch out.</li>
+              <li>Past and future months are handled too.</li>
+            </ul>
+            <p class="hl__files"><code>getMonthRange</code> · <code>getStatusInfo</code></p>
+          </article>
+          <article class="card hl">
+            <h4>Motion that feels native</h4>
+            <ul>
+              <li>Bud runs on a small state machine: idle for 3–8 s, run for 2–5 s, turn at the edges, sprite-sheet animation in CSS.</li>
+              <li>A new save sends a one-off signal through router state, then clears it, so pressing Back doesn't replay the compliment.</li>
+              <li>Swipe-to-delete uses drag thresholds with a speed check, snaps open or shut, and slides the row out before deleting.</li>
+            </ul>
+            <p class="hl__files"><code>Pet.tsx</code> · <code>Layout.tsx</code> · <code>TransactionItem.tsx</code></p>
+          </article>
+        </div>
+
+        <!-- 6. Roadmap, as honest limits -->
+        <aside class="card limits" aria-labelledby="limits-title">
+          <h3 id="limits-title" class="card-title">Known limits</h3>
+          <ul>
+            <li>Data lives on one device. Moving phones means a manual backup and restore.</li>
+            <li>The monthly budget is set during onboarding and can't be changed yet.</li>
+            <li>Each expense can have its own currency, but totals add them up without conversion.</li>
+            <li>No automated tests or CI yet, and the JavaScript ships as one ~320 KB (gzipped) bundle.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--white cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <img src="../assets/budget/dog.webp" alt="Bud the pixel-art Shiba Inu standing proudly" width="323" height="256" loading="lazy">
+        <h2 id="cta-title">You get the bud!</h2>
+        <p>Free, no sign-up, and it runs right in your browser.</p>
+        <a class="btn btn--primary btn--lg" href="https://bud-get-310b5.web.app/">Try BudGet live</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand" href="#top">
+        <img src="../assets/budget/shainu.svg" alt="" width="24" height="24">
+        <span>BudGet</span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="https://bud-get-310b5.web.app/">Try it live</a>
+        <a href="../">Built by Liew Wei Fung</a>
+      </nav>
+      <p class="footer__note">Pixel art: AI-generated.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
