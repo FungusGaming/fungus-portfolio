@@ -9,7 +9,7 @@ The landing page uses the **project's own design**, not the portfolio's retro ar
 1. Open Claude Code (or any AI agent with file access) in the project's repo.
 2. Paste the prompt below and send it. It writes `PORTFOLIO_BRIEF.md` at the root of that repo, so you can read it and fix it before it comes over here.
 3. Read the brief. Fix anything wrong, fill in `ASK FUNG` items, and remove anything you don't want public.
-4. Copy the brief and the screenshots or icons it lists into this repo (e.g. `docs/briefs/budget.md` and `assets/budget/`). Then ask a Claude session here to build the landing page from it.
+4. Copy the screenshots and icons the brief lists into `assets/<slug>/` in this repo (e.g. `assets/budget/`). Then run `/project-landing-page <slug>` in Claude Code in this repo, with the brief pasted after it and any answers to its open questions.
 5. Delete `PORTFOLIO_BRIEF.md` from the project repo, or add it to `.gitignore`, so it isn't committed there by accident.
 
 ## Prompt
