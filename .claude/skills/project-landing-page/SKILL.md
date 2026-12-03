@@ -1,13 +1,13 @@
 ---
 name: project-landing-page
-description: Build a project landing page sub-page from a portfolio brief. Usage /project-landing-page <slug>, with the brief pasted or saved at docs/briefs/<slug>.md.
+description: Build a project landing page sub-page from a portfolio brief. Usage /project-landing-page <slug> [path/to/brief.md], or paste the brief, or save it at docs/briefs/<slug>.md.
 disable-model-invocation: true
-argument-hint: <slug> [answers to the brief's open questions]
+argument-hint: <slug> [path/to/PORTFOLIO_BRIEF.md] [answers to the brief's open questions]
 ---
 
 Build a landing page for one of Fung's projects from its **brief**: the `PORTFOLIO_BRIEF.md` an agent wrote in the project's own repo using `docs/prompts/project-landing-page.md`. The brief's section numbers below refer to that template.
 
-Arguments: `$ARGUMENTS`. The first word is the **slug** (e.g. `budget`); anything after it is Fung's answers to the brief's open questions.
+Arguments: `$ARGUMENTS`. The first word is the **slug** (e.g. `budget`). When the second word is a file path (it ends in `.md`, or starts with `/`, `~` or `.`), it is the **brief path**. Everything after the slug and brief path is Fung's answers to the brief's open questions.
 
 The page is a **mirror** of the product: it looks like the project, using the project's own design system, and shares nothing with the portfolio's arcade style.
 
@@ -15,8 +15,12 @@ The page is a **mirror** of the product: it looks like the project, using the pr
 
 ### 1. Gather
 
-- Find the brief: pasted in the conversation, or at `docs/briefs/<slug>.md`. If neither exists, ask for it and stop.
-- Save a pasted brief to `docs/briefs/<slug>.md` unchanged.
+- Find the brief, in this order:
+  1. The brief path, when given. Expand `~`, read the file, and copy it to `docs/briefs/<slug>.md` unchanged. If the path doesn't exist, say so and stop.
+  2. A brief pasted in the conversation. Save it to `docs/briefs/<slug>.md` unchanged.
+  3. An existing `docs/briefs/<slug>.md`.
+
+  If none of these exist, ask for the brief and stop. When `docs/briefs/<slug>.md` already exists and differs from the new brief, show Fung the differences and ask before overwriting it.
 - Read `CLAUDE.md`, the brief, and every file in `assets/<slug>/`.
 - Match each `UNKNOWN` and `ASK FUNG` item in the brief against Fung's answers.
 
