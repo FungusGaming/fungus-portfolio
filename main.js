@@ -251,8 +251,11 @@ const loadProjects = () => {
 
     const name = document.createElement('p');
     name.className = 'item-name';
-    if (project.liveUrl) {
-      name.appendChild(createExternalLink('', project.liveUrl, project.name + ' ►'));
+    if (project.pageUrl) {
+      const pageLink = document.createElement('a');
+      pageLink.href = project.pageUrl;
+      pageLink.textContent = project.name + ' ►';
+      name.appendChild(pageLink);
     } else {
       name.textContent = project.name;
     }
@@ -274,8 +277,16 @@ const loadProjects = () => {
       card.appendChild(list);
     }
 
-    if (project.repoUrl) {
-      card.appendChild(createExternalLink('item-link', project.repoUrl, '[ GITHUB ]'));
+    if (project.liveUrl || project.repoUrl) {
+      const links = document.createElement('div');
+      links.className = 'item-links';
+      if (project.liveUrl) {
+        links.appendChild(createExternalLink('item-link', project.liveUrl, '[ TRY IT ]'));
+      }
+      if (project.repoUrl) {
+        links.appendChild(createExternalLink('item-link', project.repoUrl, '[ GITHUB ]'));
+      }
+      card.appendChild(links);
     }
 
     grid.appendChild(card);
