@@ -52,6 +52,7 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
 
 **Vanilla JS (no jQuery/Bootstrap):**
 - `showScreen(id)` — toggle active screens and nav buttons; increments score the first time each screen is visited (QUEST LOG: 250, CHAR STATS: 300, INVENTORY: 500, CREDITS: 150; PLAYER 1 is the landing page and scores nothing). INVENTORY card links also score once per project: a title link to a landing page 200, `[ TRY IT ]` 400 (`LINK_POINTS`). Scored screens and links persist in `localStorage` (`fungus-scored-screens`); a floating `+points` label rises under the hi-score; clicking the FUNGUS.EXE logo 3 times quickly resets the score
+- `loadSkills()` — build CHAR STATS skill tree bars into `#stat-bars` from `data.skills`
 - `animateStatBars()` — re-trigger stat bar fill width on CHAR STATS activation
 - `loadJSON()` / `loadData()` — async XHR to fetch `data.json`
 - `loadProjects()` — build INVENTORY project cards from `data.projects` after the featured donut (which stays hard-coded in `index.html`); the name links to `pageUrl` (landing page) and is plain text without one, and a link row shows `[ TRY IT ]` (`liveUrl`) and `[ GITHUB ]` (`repoUrl`); `docs/prompts/project-summary.md` is the prompt for gathering a new project's card info; `docs/prompts/project-landing-page.md` gathers the full brief for a project landing page, and the `/project-landing-page <slug>` skill (`.claude/skills/project-landing-page/`) builds the page from that brief
@@ -77,6 +78,10 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
     "liveUrl": "https://...",  // empty = no [ TRY IT ] link
     "pageUrl": "budget/",      // landing page; the name links here (new tab). Empty = name not linked
     "repoUrl": "https://..."   // empty = no [ GITHUB ] link (use for private repos)
+  }],
+  "skills": [{            // CHAR STATS skill tree bars, shown in array order (keep highest level first)
+    "name": "TYPESCRIPT",
+    "level": 80           // 0-100; sets bar width and the number shown
   }]
 }
 ```
