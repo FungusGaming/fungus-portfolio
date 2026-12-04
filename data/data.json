@@ -116,6 +116,30 @@
       "repoUrl": ""
     }
   ],
+  "education": [
+    {
+      "degree": "BACHELOR OF COMPUTER SCIENCE",
+      "major": "SOFTWARE DEVELOPMENT",
+      "school": "UTeM",
+      "from": "2017-09",
+      "to": "2020-08",
+      "cgpa": "3.75",
+      "awards": [
+        "SILVER — WORKSHOP 2 (2018)",
+        "BRONZE — UTeMEX2019",
+        "W3SCHOOLS HTML DEVELOPER CERTIFICATE"
+      ]
+    },
+    {
+      "degree": "DIPLOMA IN INFORMATION TECHNOLOGY",
+      "major": "NETWORKING",
+      "school": "POLITEKNIK UNGKU OMAR",
+      "from": "2014-06",
+      "to": "2017-07",
+      "cgpa": "3.37",
+      "awards": []
+    }
+  ],
   "skills": [
     { "name": "HTML / CSS", "level": 90 },
     { "name": "JAVASCRIPT", "level": 85 },

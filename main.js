@@ -313,6 +313,43 @@ const loadProjects = () => {
   });
 };
 
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+// "2017-09" -> "SEP 2017"; empty -> "PRESENT"
+const formatMonth = (value) => {
+  if (!value) return 'PRESENT';
+  const [year, month] = String(value).split('-');
+  return (MONTHS[Number(month) - 1] || '') + ' ' + year;
+};
+
+const loadEducation = () => {
+  if (!data || !Array.isArray(data.education)) return;
+
+  const container = document.getElementById('edu-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const addLine = (card, className, text) => {
+    const p = document.createElement('p');
+    p.className = className;
+    p.textContent = text;
+    card.appendChild(p);
+  };
+
+  data.education.forEach((edu) => {
+    const card = document.createElement('div');
+    card.className = 'edu-card';
+
+    addLine(card, 'edu-degree', edu.degree);
+    if (edu.major) addLine(card, 'edu-major', '(' + edu.major + ')');
+    addLine(card, 'edu-detail', '🏛 ' + edu.school + ' — ' + formatMonth(edu.from) + ' to ' + formatMonth(edu.to));
+    if (edu.cgpa) addLine(card, 'edu-detail', '◈ CGPA: ' + edu.cgpa + ' / 4.00');
+    (edu.awards || []).forEach((award) => addLine(card, 'edu-award', '🏅 ' + award));
+
+    container.appendChild(card);
+  });
+};
+
 const loadSkills = () => {
   if (!data || !Array.isArray(data.skills)) return;
 
@@ -357,6 +394,7 @@ const loadData = async () => {
     data = await loadJSON('data/data.json');
     loadExperience();
     loadProjects();
+    loadEducation();
     loadSkills();
   } catch (e) {
     console.error('Failed to load data:', e);

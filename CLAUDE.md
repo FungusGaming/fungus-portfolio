@@ -52,6 +52,7 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
 
 **Vanilla JS (no jQuery/Bootstrap):**
 - `showScreen(id)` — toggle active screens and nav buttons; increments score the first time each screen is visited (QUEST LOG: 250, CHAR STATS: 300, INVENTORY: 500, CREDITS: 150; PLAYER 1 is the landing page and scores nothing). INVENTORY card links also score once per project: a title link to a landing page 200, `[ TRY IT ]` 400 (`LINK_POINTS`). Scored screens and links persist in `localStorage` (`fungus-scored-screens`); a floating `+points` label rises under the hi-score; clicking the FUNGUS.EXE logo 3 times quickly resets the score
+- `loadEducation()` — build CHAR STATS education cards into `#edu-list` from `data.education`; dates render as `SEP 2017`, an empty `to` as `PRESENT`
 - `loadSkills()` — build CHAR STATS skill tree bars into `#stat-bars` from `data.skills`
 - `animateStatBars()` — re-trigger stat bar fill width on CHAR STATS activation
 - `loadJSON()` / `loadData()` — async XHR to fetch `data.json`
@@ -78,6 +79,15 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
     "liveUrl": "https://...",  // empty = no [ TRY IT ] link
     "pageUrl": "budget/",      // landing page; the name links here (new tab). Empty = name not linked
     "repoUrl": "https://..."   // empty = no [ GITHUB ] link (use for private repos)
+  }],
+  "education": [{        // CHAR STATS education cards, shown in array order (latest first)
+    "degree": "BACHELOR OF COMPUTER SCIENCE",
+    "major": "SOFTWARE DEVELOPMENT",   // shown in brackets; empty = no line
+    "school": "UTeM",
+    "from": "YYYY-MM",
+    "to": "YYYY-MM",      // empty string = Present
+    "cgpa": "3.75",       // shown as "CGPA: 3.75 / 4.00"; empty = no line
+    "awards": [""]        // one line each; empty array = none
   }],
   "skills": [{            // CHAR STATS skill tree bars, shown in array order (keep highest level first)
     "name": "TYPESCRIPT",
