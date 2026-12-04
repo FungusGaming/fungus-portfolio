@@ -313,11 +313,51 @@ const loadProjects = () => {
   });
 };
 
+const loadSkills = () => {
+  if (!data || !Array.isArray(data.skills)) return;
+
+  const container = document.getElementById('stat-bars');
+  if (!container) return;
+  container.innerHTML = '';
+
+  data.skills.forEach((skill) => {
+    const level = Math.max(0, Math.min(100, Number(skill.level) || 0));
+
+    const row = document.createElement('div');
+    row.className = 'stat-row';
+
+    const label = document.createElement('span');
+    label.className = 'stat-label';
+    label.textContent = skill.name;
+    row.appendChild(label);
+
+    const track = document.createElement('div');
+    track.className = 'stat-bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'stat-bar-fill';
+    fill.dataset.value = level;
+    track.appendChild(fill);
+    row.appendChild(track);
+
+    const value = document.createElement('span');
+    value.className = 'stat-value';
+    value.textContent = level;
+    row.appendChild(value);
+
+    container.appendChild(row);
+  });
+
+  // Data can arrive after CHAR STATS is already open
+  const stats = document.getElementById('screen-stats');
+  if (stats && stats.classList.contains('active')) animateStatBars();
+};
+
 const loadData = async () => {
   try {
     data = await loadJSON('data/data.json');
     loadExperience();
     loadProjects();
+    loadSkills();
   } catch (e) {
     console.error('Failed to load data:', e);
     data = {

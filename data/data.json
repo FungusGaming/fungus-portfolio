@@ -115,5 +115,19 @@
       "liveUrl": "",
       "repoUrl": ""
     }
+  ],
+  "skills": [
+    { "name": "HTML / CSS", "level": 90 },
+    { "name": "JAVASCRIPT", "level": 85 },
+    { "name": "REACT", "level": 85 },
+    { "name": "TYPESCRIPT", "level": 80 },
+    { "name": "PWA", "level": 80 },
+    { "name": "AI / LLM", "level": 70 },
+    { "name": "REACT NATIVE", "level": 70 },
+    { "name": "IONIC", "level": 70 },
+    { "name": "FIGMA", "level": 55 },
+    { "name": "BACKEND", "level": 40 },
+    { "name": ".NET / C#", "level": 40 },
+    { "name": "MySQL", "level": 30 }
   ]
 }
