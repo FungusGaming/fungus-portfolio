@@ -40,8 +40,8 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
 1. **PLAYER 1** (`#screen-title`) — Profile/intro with pixelated photo, name, class, blinking "SELECT MODE" prompt
 2. **QUEST LOG** (`#screen-quest`) — Experience timeline (data-driven from `data.json`)
 3. **CHAR STATS** (`#screen-stats`) — Education block + RPG-style skill stat bars with fill animation
-4. **INVENTORY** (`#screen-inventory`) — Project grid + featured 3D donut model viewer
-5. **CREDITS** (`#screen-credits`) — Bio + contact links
+4. **INVENTORY** (`#screen-inventory`) — Project grid + featured 3D donut model viewer (idle auto-rotate)
+5. **CREDITS** (`#screen-credits`) — Bio + spinning 3D coin (`assets/coin.glb`) with blinking "INSERT COIN TO CONTACT" + contact links
 
 **Styling & Theme:**
 - **Fonts**: Press Start 2P (headings, nav, pixel font) + VT323 (body, CRT terminal feel) from Google Fonts CDN
@@ -55,6 +55,7 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
 - `loadEducation()` — build CHAR STATS education cards into `#edu-list` from `data.education`; dates render as `SEP 2017`, an empty `to` as `PRESENT`
 - `loadSkills()` — build CHAR STATS skill tree bars into `#stat-bars` from `data.skills`
 - `animateStatBars()` — re-trigger stat bar fill width on CHAR STATS activation
+- `revealScreenModel()` / `initModelLoaders()` — 3D models are lazy: each `<model-viewer>` has `loading="lazy" reveal="manual"` and nothing downloads until its screen first opens (`SCREEN_MODELS` maps screen → viewer id), when `dismissPoster()` is called. Until the model loads, the `slot="poster"` `.mv-loader` shows an arcade LOADING bar (10 blocks) driven by the `progress` event. `prefers-reduced-motion` removes `auto-rotate`
 - `loadJSON()` / `loadData()` — async XHR to fetch `data.json`
 - `loadProjects()` — build INVENTORY project cards from `data.projects` after the featured donut (which stays hard-coded in `index.html`); the name links to `pageUrl` (landing page) and is plain text without one, and a link row shows `[ TRY IT ]` (`liveUrl`) and `[ GITHUB ]` (`repoUrl`); `docs/prompts/project-summary.md` is the prompt for gathering a new project's card info; `docs/prompts/project-landing-page.md` gathers the full brief for a project landing page, and the `/project-landing-page <slug>` skill (`.claude/skills/project-landing-page/`) builds the page from that brief
 - `loadExperience()` — build experience cards DOM from data; first card labeled "CURRENT QUEST" in neon yellow with yellow left border, others labeled "▶ QUEST COMPLETED" in cyan (`--info`), matching their left border
@@ -97,7 +98,7 @@ The root site is a single-page arcade cabinet experience with 5 screens navigabl
 ```
 
 **Dependencies:**
-- `@google/model-viewer` (CDN) — 3D donut in Inventory screen
+- `@google/model-viewer` (CDN) — 3D donut in Inventory screen and coin in Credits screen
 - Google Fonts (Press Start 2P, VT323) — no local font files needed
 - No bundler, no framework, no build step
 
