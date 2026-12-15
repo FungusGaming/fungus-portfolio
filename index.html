@@ -89,8 +89,19 @@
               camera-orbit="0deg 65deg 105%"
               shadow-intensity="1"
               interaction-prompt="none"
+              auto-rotate
+              auto-rotate-delay="2000"
+              rotation-per-second="40deg"
+              loading="lazy"
+              reveal="manual"
               ar
               ar-modes="webxr scene-viewer quick-look">
+              <div class="mv-loader" slot="poster">
+                <p class="mv-loader-label blink-text">LOADING</p>
+                <div class="mv-loader-bar"><span class="mv-loader-fill"></span></div>
+                <p class="mv-loader-pct">0%</p>
+              </div>
+              <div slot="progress-bar"></div>
             </model-viewer>
             <p class="item-name">STRAWBERRY DONUT</p>
             <p class="item-desc">Handcrafted in Blender. Learned from Blender Guru.</p>
@@ -112,7 +123,29 @@
             <p class="credits-line">&#x25BA; Coffee? No. Tea? Yeasss.</p>
           </div>
           <div class="credits-contact">
-            <p class="stats-subheading">&#x25A0; CONTACT</p>
+            <div class="insert-coin">
+              <model-viewer
+                id="coin-model-viewer"
+                alt="Spinning gold arcade coin"
+                src="assets/coin.glb"
+                camera-orbit="0deg 90deg auto"
+                interaction-prompt="none"
+                disable-zoom
+                auto-rotate
+                auto-rotate-delay="0"
+                rotation-per-second="180deg"
+                exposure="1.2"
+                loading="lazy"
+                reveal="manual">
+                <div class="mv-loader" slot="poster">
+                  <p class="mv-loader-label blink-text">LOADING</p>
+                  <div class="mv-loader-bar"><span class="mv-loader-fill"></span></div>
+                  <p class="mv-loader-pct">0%</p>
+                </div>
+                <div slot="progress-bar"></div>
+              </model-viewer>
+              <p class="insert-coin-text blink-text">INSERT COIN TO CONTACT &#x25BC;</p>
+            </div>
             <a class="contact-link" target="_blank" rel="noopener noreferrer"
               href="https://www.linkedin.com/in/liew-wei-fung-69a91719a/">
               &#x25BA; LinkedIn

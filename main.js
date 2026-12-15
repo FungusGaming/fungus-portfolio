@@ -134,12 +134,61 @@ function showScreen(targetId) {
 
   currentScreen = targetId;
   addScore(targetId);
+  revealScreenModel(targetId);
 }
 
 function initNav() {
   const buttons = document.querySelectorAll('.nav-btn');
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => showScreen(btn.dataset.target));
+  });
+}
+
+// ---- 3D Models ----
+
+// Each viewer has loading="lazy" + reveal="manual", so its model doesn't
+// download on the landing page. The first visit to its screen calls
+// dismissPoster(), which loads the model behind the arcade loading bar.
+const SCREEN_MODELS = {
+  'screen-inventory': 'donut-model-viewer',
+  'screen-credits':   'coin-model-viewer',
+};
+
+const revealedModels = new Set();
+
+function revealScreenModel(screenId) {
+  const viewer = document.getElementById(SCREEN_MODELS[screenId]);
+  if (!viewer || revealedModels.has(viewer.id)) return;
+  revealedModels.add(viewer.id);
+  // The model-viewer script is a module, so it may not be defined yet.
+  customElements.whenDefined('model-viewer').then(() => viewer.dismissPoster());
+}
+
+// Drives each viewer's poster loading bar (10 blocks, 0-100%).
+function initModelLoaders() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('model-viewer').forEach((viewer) => {
+    if (reduceMotion) viewer.removeAttribute('auto-rotate');
+
+    const label = viewer.querySelector('.mv-loader-label');
+    const fill = viewer.querySelector('.mv-loader-fill');
+    const pct = viewer.querySelector('.mv-loader-pct');
+    if (!fill || !pct) return;
+
+    viewer.addEventListener('progress', (event) => {
+      const progress = Math.round(event.detail.totalProgress * 100);
+      fill.style.width = Math.floor(progress / 10) * 10 + '%';
+      pct.textContent = progress + '%';
+    });
+
+    viewer.addEventListener('error', () => {
+      if (label) {
+        label.textContent = 'LOAD FAILED';
+        label.classList.remove('blink-text');
+      }
+      pct.textContent = 'TRY AGAIN LATER';
+    });
   });
 }
 
@@ -432,6 +481,7 @@ function timeSince(dateFrom, dateTo) {
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initScoreReset();
+  initModelLoaders();
   renderScore();
   loadData();
 });
